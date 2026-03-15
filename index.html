@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10-INOC | 2025-2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&family=Bungee+Shade&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --glass: rgba(255, 255, 255, 0.2);
+            --border: rgba(255, 255, 255, 0.4);
+            --text: #ffffff;
+        }
+
+        * { box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+
+        body {
+            margin: 0; height: 100vh; overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+            /* Mesh Gradient Background */
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            background-color: #4158D0;
+            background-image: linear-gradient(43deg, #4158D0 0%, #C850C0 46%, #FFCC70 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Top Message Header */
+        .top-banner {
+            position: absolute; top: 30px; text-align: center; width: 100%;
+            z-index: 10; animation: dropDown 1s ease forwards;
+        }
+
+        .top-banner h1 {
+            font-family: 'Bungee Shade', cursive; color: white;
+            font-size: 3rem; margin: 0; text-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+        }
+
+        .top-banner p {
+            letter-spacing: 5px; font-weight: 700; color: rgba(255,255,255,0.8);
+            margin-top: 5px; font-size: 1.2rem;
+        }
+
+        @keyframes dropDown {
+            from { transform: translateY(-100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Glass Container */
+        .glass-card {
+            width: 90%; max-width: 450px; height: 65vh;
+            background: var(--glass); backdrop-filter: blur(25px);
+            border: 1px solid var(--border); border-radius: 35px;
+            padding: 30px; margin-top: 100px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+            display: flex; flex-direction: column;
+        }
+
+        .search-bar {
+            width: 100%; background: rgba(255,255,255,0.3); border: none;
+            padding: 18px 25px; border-radius: 20px; color: white;
+            font-size: 1rem; margin-bottom: 20px; outline: none;
+            transition: 0.3s;
+        }
+
+        .search-bar::placeholder { color: rgba(255,255,255,0.7); }
+        .search-bar:focus { background: rgba(255,255,255,0.5); }
+
+        /* Scroll Area */
+        .list-container { flex-grow: 1; overflow-y: auto; padding-right: 10px; }
+        .list-container::-webkit-scrollbar { width: 6px; }
+        .list-container::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.5); border-radius: 10px; }
+
+        .name-card {
+            background: white; padding: 20px; border-radius: 20px;
+            margin-bottom: 12px; cursor: pointer; display: flex;
+            justify-content: space-between; align-items: center;
+            transform: scale(1); transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .name-card:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .name-card span { font-weight: 700; color: #4158D0; font-size: 1.1rem; }
+        .badge { background: #f0f0f0; padding: 5px 12px; border-radius: 50px; font-size: 0.7rem; color: #999; }
+
+        /* Overlays */
+        .overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(15px); display: none; justify-content: center;
+            align-items: center; z-index: 1000;
+        }
+
+        .popup {
+            width: 85%; max-width: 350px; background: white; padding: 40px;
+            border-radius: 30px; text-align: center; animation: bounceIn 0.5s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            70% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        input[type="password"] {
+            width: 100%; padding: 15px; margin: 20px 0; border: 2px solid #eee;
+            border-radius: 15px; text-align: center; font-size: 1.2rem; outline: none;
+        }
+
+        .btn {
+            width: 100%; padding: 18px; border-radius: 15px; border: none;
+            background: linear-gradient(45deg, #4158D0, #C850C0);
+            color: white; font-weight: 700; cursor: pointer; transition: 0.3s;
+        }
+
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        .msg-text { font-size: 1.3rem; line-height: 1.6; color: #444; font-weight: 400; }
+    </style>
+</head>
+<body>
+
+    <div class="top-banner">
+        <h1>10 - INOC</h1>
+        <p>SCHOOL YEAR 2025 - 2026</p>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-tenderness.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="glass-card">
+        <input type="text" class="search-bar" placeholder="🔍 Search your name..." onkeyup="filter(this.value)">
+        <div class="list-container" id="list">
+            <div class="name-card" onclick="openLogin('SOPHIA', 'You were the best seatmate ever! Stay cool ✌️', '1111')">
+                <span>SOPHIA</span> <div class="badge">LOCKED</div>
+            </div>
+            <div class="name-card" onclick="openLogin('LIAM', 'Keep gaming and keep winning, bro! 🎮', '2222')">
+                <span>LIAM</span> <div class="badge">LOCKED</div>
+            </div>
+            <div class="name-card" onclick="openLogin('EMMA', 'Thanks for helping me with Math! 📚', '3333')">
+                <span>EMMA</span> <div class="badge">LOCKED</div>
+            </div>
+        </div>
+        <p style="text-align: center; font-size: 0.7rem; color: white; opacity: 0.8; margin-top: 15px;">Click your name to start 👆</p>
+    </div>
+
+    <div class="overlay" id="loginModal">
+        <div class="popup">
+            <h2 id="targetName" style="color: #4158D0;"></h2>
+            <p style="color: #999;">Enter your secret key</p>
+            <input type="password" id="passInput" placeholder="••••">
+            <button class="btn" onclick="verify()">Unlock Message ✨</button>
+            <p onclick="closeAll()" style="margin-top: 20px; color: #bbb; cursor: pointer; font-size: 0.8rem;">Go Back</p>
+        </div>
+    </div>
+
+    <div class="overlay" id="msgModal">
+        <div class="popup" style="background: #fff9f0;">
+            <p style="font-size: 0.7rem; letter-spacing: 2px; color: #C850C0; font-weight: 700;">PRIVATE NOTE</p>
+            <div class="msg-text" id="finalMsg"></div>
+            <button class="btn" onclick="closeAll()" style="margin-top: 30px;">Close 💖</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        let current = {};
+        const music = document.getElementById('bgMusic');
+
+        // Play music on first interaction
+        document.body.addEventListener('click', () => { 
+            if(music.paused) { music.play(); music.volume = 0.3; }
+        }, {once: true});
+
+        function openLogin(n, m, p) {
+            current = { n, m, p };
+            document.getElementById('targetName').innerText = n;
+            document.getElementById('passInput').value = "";
+            const modal = document.getElementById('loginModal');
+            modal.style.display = 'flex';
+        }
+
+        function verify() {
+            if (document.getElementById('passInput').value === current.p) {
+                confetti({
+                    particleCount: 150, spread: 70, origin: { y: 0.6 },
+                    colors: ['#4158D0', '#C850C0', '#FFCC70']
+                });
+                document.getElementById('loginModal').style.display = 'none';
+                document.getElementById('finalMsg').innerText = current.m;
+                document.getElementById('msgModal').style.display = 'flex';
+            } else {
+                alert("Wrong Key! Try again ❌");
+            }
+        }
+
+        function closeAll() {
+            document.querySelectorAll('.overlay').forEach(o => o.style.display = 'none');
+        }
+
+        function filter(q) {
+            document.querySelectorAll('.name-card').forEach(c => {
+                c.style.display = c.innerText.toLowerCase().includes(q.toLowerCase()) ? "flex" : "none";
+            });
+        }
+    </script>
+</body>
+              </html>
